@@ -45,8 +45,17 @@ export function useExpenseForm({ initialData, onSubmit }: UseExpenseFormProps) {
       newErrors.category = "Category is required";
     }
 
+    /** Date validation:
+     * - Must be provided
+     * - Cannot be in the future
+     */
     if (!formData.date) {
       newErrors.date = "Date is required";
+    } else {
+      const today = new Date().toISOString().split("T")[0];
+      if (formData.date > today) {
+        newErrors.date = "Expense date cannot be in the future";
+      }
     }
 
     setErrors(newErrors);
