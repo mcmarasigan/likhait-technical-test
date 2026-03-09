@@ -27,6 +27,8 @@ export function ExpenseForm({
       onSubmit,
     });
 
+  const today = new Date().toISOString().split("T")[0]; // YYYY-MM-DD format
+
   const formStyle: React.CSSProperties = {
     display: "flex",
     flexDirection: "column",
@@ -85,6 +87,7 @@ export function ExpenseForm({
         value={formData.date}
         onChange={(e) => handleChange("date", e.target.value)}
         error={errors.date}
+        max={today}
         fullWidth
         required
       />
