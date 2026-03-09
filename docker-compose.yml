@@ -24,7 +24,7 @@ services:
           "localhost",
           "-u",
           "root",
-          "-prootpassword",
+          "-p1234",
         ]
       interval: 10s
       timeout: 5s
